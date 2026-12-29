@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>UCAO STUDY HUB</title>
+  <meta name="description" content="La bibliothèque numérique des étudiants de première année en informatique à l'UCAO-UUT.">
+  <style>
+    :root{--navy:#102a43;--blue:#1769aa;--gold:#f2b84b;--bg:#f4f7fb;--ink:#172b4d;--muted:#62748a;--line:#dce5ef;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(120deg,#102a43,#1769aa);color:#fff;padding:22px max(20px,calc((100% - 1100px)/2))}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}
+    h1{font-size:clamp(22px,4vw,32px);margin:0}.tagline{color:#dbeafe;margin:5px 0 0}.wrap{max-width:1100px;margin:auto;padding:24px 18px 60px}
+    .hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px;box-shadow:0 8px 24px #102a4310}
+    .hero h2{margin:0 0 8px;font-size:22px}.hero p{margin:0;color:var(--muted);line-height:1.6}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}.toolbar input,.toolbar select,.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+    .toolbar input{flex:1;min-width:190px}.toolbar select{min-width:150px}
+    button,.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    button.secondary{background:#e8f0f8;color:var(--navy)}button.gold{background:var(--gold);color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.sectionhead h2{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 14px #102a4308}
+    .type{display:inline-block;background:#e8f2fc;color:#14558b;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}.card h3{font-size:17px;margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}.meta{font-size:12px;color:var(--muted);margin-bottom:13px}
+    .empty,.notice{background:#fff;border:1px dashed #b8c9da;border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+    .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}.panel.open{display:block}.panel h2{margin:0 0 14px;font-size:19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+    @media(max-width:600px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start}.wrap{padding:16px 13px 40px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><div class="logo">U</div><div><h1>UCAO STUDY HUB</h1><p class="tagline">La bibliothèque numérique des étudiants en informatique</p></div></div>
+    <button class="gold" id="loginBtn">Connexion administrateur</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h2>Bienvenue sur votre espace de travail</h2>
+    <p>Retrouvez les travaux dirigés (TD), travaux pratiques (TP), cours et autres ressources de la première année du tronc commun informatique à l'UCAO-UUT.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Rechercher un document, une UE…">
+    <select id="typeFilter"><option value="">Tous les types</option><option>TD</option><option>TP</option><option>Cours</option><option>Correction</option><option>Autre</option></select>
+    <button class="secondary" id="refreshBtn">Actualiser</button>
+  </div>
+
+  <div class="sectionhead"><h2>Documents disponibles</h2><span id="count" class="meta">Chargement…</span></div>
+  <section id="documents" class="grid"><div class="empty">Chargement des documents…</div></section>
+
+  <section id="loginPanel" class="panel">
+    <h2>Connexion administrateur</h2>
+    <div class="fields">
+      <div class="field full"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" placeholder="administrateur@exemple.com"></div>
+      <div class="field full"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
+    </div>
+    <div class="actions"><button id="signInBtn">Se connecter</button><button class="secondary" id="closeLogin">Fermer</button></div>
+    <div id="loginStatus" class="status"></div>
+  </section>
+
+  <section id="adminPanel" class="panel">
+    <div class="sectionhead"><h2>Espace administrateur</h2><button class="secondary" id="signOutBtn">Se déconnecter</button></div>
+    <p class="meta">Connecté en tant que <strong id="adminEmail"></strong>. Seuls les comptes autorisés peuvent publier des documents.</p>
+    <h3>Ajouter un document</h3>
+    <div class="fields">
+      <div class="field"><label for="docTitle">Titre du document</label><input id="docTitle" placeholder="Ex. TD 1 — Logique"></div>
+      <div class="field"><label for="docSubject">UE / Matière</label><input id="docSubject" placeholder="Ex. Algèbre"></div>
+      <div class="field"><label for="docType">Type</label><select id="docType"><option>TD</option><option>TP</option><option>Cours</option><option>Correction</option><option>Autre</option></select></div>
+      <div class="field"><label for="docFile">Fichier (PDF, DOCX…)</label><input id="docFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"></div>
+      <div class="field full"><label for="docDescription">Description (facultatif)</label><textarea id="docDescription" placeholder="Quelques précisions sur le document…"></textarea></div>
+    </div>
+    <div class="actions"><button id="uploadBtn">Publier le document</button></div>
+    <div id="uploadStatus" class="status"></div>
+  </section>
+  <footer>UCAO STUDY HUB · Ressources pédagogiques de l'UCAO-UUT</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Remplace ces deux valeurs par l'URL du projet et la clé PUBLIABLE Supabase.
+  // Ne mets JAMAIS une clé secrète ou service_role dans ce fichier.
+  const SUPABASE_URL = "COLLER_ICI_URL_DU_PROJET";
+  const SUPABASE_PUBLISHABLE_KEY = "COLLER_ICI_CLE_PUBLIABLE";
+  const BUCKET = "study-documents";
+  const client = (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.startsWith("COLLER"))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+  const $ = id => document.getElementById(id);
+  let allDocs = [], currentUser = null, isAdmin = false;
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function status(id, msg, error=false){ const el=$(id); el.textContent=msg; el.style.color=error?"#b42318":"#62748a"; }
+  function showPanel(id, open=true){ $(id).classList.toggle("open",open); }
+  function fileUrl(path){ const {data}=client.storage.from(BUCKET).getPublicUrl(path); return data.publicUrl; }
+
+  function renderDocs(){
+    const term=$("search").value.trim().toLowerCase(), type=$("typeFilter").value;
+    const docs=allDocs.filter(d=>{
+      const hay=[d.title,d.sujet,d.doc_type,d.description,d.nom_de_fichier].join(" ").toLowerCase();
+      return (!term||hay.includes(term))&&(!type||d.doc_type===type);
+    });
+    $("count").textContent=docs.length+" document(s)";
+    $("documents").innerHTML=docs.length?docs.map(d=>{
+      const path=d.chemin_fichier||"", url=path?fileUrl(path):"#";
+      return `<article class="card"><span class="type">${esc(d.doc_type||"Document")}</span><h3>${esc(d.title||d.nom_de_fichier||"Document sans titre")}</h3><div class="meta">${esc(d.sujet||"UE non précisée")}</div><p>${esc(d.description||"Aucune description.")}</p>${path?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Consulter / télécharger</a>`:"<span class='meta'>Fichier non renseigné</span>"}</article>`;
+    }).join(""):`<div class="empty">Aucun document trouvé pour le moment.</div>`;
+  }
+  async function loadDocs(){
+    if(!client){ $("documents").innerHTML='<div class="notice">La connexion Supabase n’est pas encore configurée. Ajoutez l’URL du projet et la clé publiable dans ce fichier.</div>'; $("count").textContent="Configuration requise"; return; }
+    $("documents").innerHTML='<div class="empty">Chargement des documents…</div>';
+    const {data,error}=await client.from("documents").select("*").order("created_at",{ascending:false});
+    if(error){ $("documents").innerHTML='<div class="notice">Impossible de charger les documents. Vérifiez les règles d’accès de la table « documents ».</div>'; $("count").textContent="Erreur de chargement"; console.error(error); return; }
+    allDocs=data||[]; renderDocs();
+  }
+  async function checkUser(){
+    if(!client)return;
+    const {data}=await client.auth.getSession(); currentUser=data.session?.user||null; isAdmin=false;
+    if(currentUser){
+      const {data:profile}=await client.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+      isAdmin=profile?.role==="admin";
+    }
+    $("loginBtn").textContent=currentUser?(isAdmin?"Administration":"Compte connecté"):"Connexion administrateur";
+    showPanel("adminPanel",!!currentUser&&isAdmin);
+    if(currentUser&&!isAdmin) status("loginStatus","Ce compte n’a pas les droits administrateur.",true);
+    if(isAdmin) $("adminEmail").textContent=currentUser.email||"";
+  }
+  $("loginBtn").addEventListener("click",()=>showPanel("loginPanel"));
+  $("closeLogin").addEventListener("click",()=>showPanel("loginPanel",false));
+  $("signInBtn").addEventListener("click",async()=>{
+    if(!client){status("loginStatus","La configuration Supabase est incomplète.",true);return;}
+    status("loginStatus","Connexion en cours…");
+    const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error){status("loginStatus",error.message,true);return;}
+    status("loginStatus","Connexion réussie."); showPanel("loginPanel",false); await checkUser();
+  });
+  $("signOutBtn").addEventListener("click",async()=>{await client.auth.signOut();currentUser=null;isAdmin=false;showPanel("adminPanel",false);$("loginBtn").textContent="Connexion administrateur";});
+  $("uploadBtn").addEventListener("click",async()=>{
+    if(!client||!isAdmin){status("uploadStatus","Accès administrateur requis.",true);return;}
+    const title=$("docTitle").value.trim(), sujet=$("docSubject").value.trim(), doc_type=$("docType").value, file=$("docFile").files[0];
+    if(!title||!sujet||!file){status("uploadStatus","Renseigne le titre, l’UE et sélectionne un fichier.",true);return;}
+    status("uploadStatus","Téléversement en cours…"); $("uploadBtn").disabled=true;
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"), path=Date.now()+"-"+safeName;
+    const {error:storageError}=await client.storage.from(BUCKET).upload(path,file,{upsert:false});
+    if(storageError){status("uploadStatus","Erreur de téléversement : "+storageError.message,true);$("uploadBtn").disabled=false;return;}
+    const {error:dbError}=await client.from("documents").insert({title,sujet,doc_type,description:$("docDescription").value.trim(),chemin_fichier:path,nom_de_fichier:file.name});
+    if(dbError){status("uploadStatus","Fichier envoyé, mais enregistrement impossible : "+dbError.message,true);$("uploadBtn").disabled=false;return;}
+    status("uploadStatus","Document publié avec succès."); $("docTitle").value="";$("docSubject").value="";$("docDescription").value="";$("docFile").value="";$("uploadBtn").disabled=false; await loadDocs();
+  });
+  $("search").addEventListener("input",renderDocs); $("typeFilter").addEventListener("change",renderDocs);
+  $("refreshBtn").addEventListener("click",loadDocs);
+  if(client){client.auth.onAuthStateChange(()=>setTimeout(checkUser,0));checkUser();loadDocs();}
+  else {loadDocs();}
+</script>
+</body>
+</html>
