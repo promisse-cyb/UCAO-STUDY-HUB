@@ -80,8 +80,8 @@
 <script>
   // Remplace ces deux valeurs par l'URL du projet et la clé PUBLIABLE Supabase.
   // Ne mets JAMAIS une clé secrète ou service_role dans ce fichier.
-  const SUPABASE_URL = "COLLER_ICI_URL_DU_PROJET";
-  const SUPABASE_PUBLISHABLE_KEY = "COLLER_ICI_CLE_PUBLIABLE";
+  const SUPABASE_URL = "https://omnotqhcwmkuvcxogqrc.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fas6HeCF3_4K4hz95ueT8g_b8CBtUUW";
   const BUCKET = "study-documents";
   const client = (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.startsWith("COLLER"))
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
